@@ -1,0 +1,18 @@
+{
+  "name": "wutu-publish",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "个人自媒体本地一稿多投工作台",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node studio.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

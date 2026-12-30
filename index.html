@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; img-src 'self' data:; object-src 'none';base-uri 'none'"
+    />
+    <title>污兔发布台 · Wutu Publish</title>
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <b class="logo"
+          ><svg width="42" height="42" viewBox="0 0 48 48">
+            <rect width="48" height="48" rx="14" fill="currentColor" />
+            <path
+              fill="white"
+              d="M12 22Q3 4 13 6Q18 6 21 18H27Q30 3 37 6Q44 10 35 22C51 47 0 47 12 22Z"
+            />
+            <path
+              d="M19 26v2m10-2v2m-8 4q3 3 6 0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            /></svg
+          >污兔发布台</b
+        >
+        <nav>
+          <button data-view="compose" class="on">创作发布</button
+          ><button data-view="history">作品记录</button><button data-view="accounts">账号管理</button>
+        </nav>
+        <select id="slot" aria-label="独立浏览器账号组">
+          <option value="A">个人账号 A</option>
+          <option value="B">个人账号 B</option>
+          <option value="C">个人账号 C</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <div id="warn" hidden>当前为静态预览。请用启动脚本打开发布台，才能连接本机浏览器。</div>
+      <section id="compose">
+        <div class="top">
+          <div>
+            <small>WUTU　/　STUDIO</small>
+            <h1>发布新作品</h1>
+          </div>
+          <span id="saved">草稿仅保存在本机</span><button id="clear">清空草稿</button>
+        </div>
+        <div class="grid">
+          <article>
+            <h2>视频与文案</h2>
+            <label class="drop" id="drop"
+              ><input hidden type="file" accept=".mp4,.mov,.webm" id="media" />
+              <svg width="130" height="84" viewBox="0 0 156 105" aria-hidden="true">
+                <g transform="rotate(-11 70 58)">
+                  <rect x="24" y="19" width="92" height="68" rx="10" fill="var(--ink)" />
+                  <path stroke="var(--paper)" stroke-width="4" stroke-dasharray="7 6" d="M31 26h79" />
+                </g>
+                <rect x="38" y="27" width="94" height="67" rx="10" fill="var(--red)" />
+                <path
+                  fill="var(--white)"
+                  d="M76 45Q76 42 80 44L103 58Q106 60 103 62L80 76Q76 78 76 74Z"
+                />
+                <path
+                  d="M126 6v12m13 4 10-6M13 63l-8 6"
+                  stroke="var(--ink)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <b>拖入视频，或<span>点击选择文件</span></b>
+              <p>MP4 · MOV · WebM　以各平台格式要求为准</p></label
+            >
+            <div id="preview" hidden>
+              <video controls muted playsinline></video>
+              <div class="row"><b id="filename"></b><button id="change">更换视频</button></div>
+            </div>
+            <div class="row">
+              <h3>作品文案</h3>
+              <select id="edition" aria-label="文案版本">
+                <option value="">通用版</option>
+              </select>
+            </div>
+            <div class="fields">
+              <input id="title" placeholder="给作品取个标题" aria-label="标题" /><textarea
+                id="body"
+                placeholder="写下创作故事，或粘贴 AI 生成的文案…"
+                aria-label="正文"
+              ></textarea
+              ><input id="tags" aria-label="话题" placeholder="# 添加话题，多个话题用空格分开" />
+            </div>
+            <div class="row tools">
+              <span id="count"></span><button id="reset">恢复通用版</button
+              ><button id="copy">复制文案</button><button id="import">导入 AI 稿</button
+              ><input id="json" hidden type="file" accept=".json" />
+            </div>
+          </article>
+          <article>
+            <div class="row">
+              <h2>发布到 <span id="amount"></span></h2>
+              <button id="all">全选</button>
+            </div>
+            <div id="list"></div>
+            <p class="tip">
+              首次使用请在「账号管理」登录。上传会把视频发送到选中的平台，最终发布由你在各平台确认。
+            </p>
+            <button class="primary" id="send">一键上传</button>
+            <p id="status" role="status"></p>
+          </article>
+        </div>
+      </section>
+      <section id="history" hidden>
+        <h1>作品记录</h1>
+        <article>
+          <div class="row">
+            <h2>本机上传记录</h2>
+            <button id="export">导出 CSV</button>
+          </div>
+          <p>记录文件选择和填稿状态，不代表平台已发布。最多保留最近 100 批。</p>
+          <div id="log"></div>
+        </article>
+      </section>
+      <section id="accounts" hidden>
+        <h1>账号管理</h1>
+        <article>
+          <h2>独立浏览器账号组</h2>
+          <p>每组使用单独的浏览器目录。打开平台后在官网确认账号。切换右上角账号组可管理另一个身份。</p>
+          <div id="links"></div>
+        </article>
+      </section>
+      <footer>WUTU PUBLISH　 /　 本地创作工具　·　MIT</footer>
+    </main>
+    <dialog>
+      <h2>确认开始上传？</h2>
+      <p id="check"></p>
+      <p>请核对官网登录身份。若同一平台已有草稿，请先保存并打开空白上传页。确认后会开始传输文件。</p>
+      <div class="row">
+        <button id="cancel">返回</button><button class="primary" id="go">开始上传</button>
+      </div>
+    </dialog>
+    <script src="ui.js"></script>
+  </body>
+</html>
