@@ -45,6 +45,20 @@ test('studio: local selection, draft isolation, batch cancel and history', async
   await p.fill('#body', '小红书独立正文');
   await p.selectOption('#edition', '');
   assert.equal(await p.inputValue('#body'), '');
+  await p.fill('#tags', '开源 #日常 开源');
+  await p.click('#proofLink');
+  assert.equal(await p.locator('#cards article').count(), 3);
+  assert.match(await p.innerText('#cards article:first-child'), /小红书独立正文/);
+  assert.match(await p.innerText('#cards article:nth-child(2)'), /#开源 #日常/);
+  const saved = p.waitForEvent('download');
+  await p.click('#backup');
+  const json = JSON.parse(
+    await (await import('node:fs/promises')).readFile(await (await saved).path(), 'utf8'),
+  );
+  assert.equal(json.red.body, '小红书独立正文');
+  assert.equal(json.common.title, '测试');
+  await p.click('#cards article:first-child .revise');
+  assert.equal(await p.inputValue('#edition'), 'red');
   await p.click('#send');
   assert.match(await p.innerText('#check'), /抖音/);
   await p.click('#cancel');

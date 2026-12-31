@@ -22,6 +22,7 @@ function load() {
   results = {};
   $('edition').value = '';
   removeVideo();
+  proof();
   populate();
   render();
 }
@@ -59,6 +60,7 @@ function tell(t) {
 function render() {
   $('amount').textContent = selected.size + ' / ' + sites.length;
   $('all').textContent = selected.size === sites.length ? '取消全选' : '全选';
+  $('send').disabled = busy || !selected.size;
   $('send').textContent = busy ? '正在分发…' : '一键上传到 ' + selected.size + ' 个平台';
   $('list').replaceChildren();
   $('links').replaceChildren();
@@ -124,7 +126,10 @@ async function choose(f) {
     $('drop').hidden = true;
     $('preview').hidden = false;
     document.querySelector('video').src = URL.createObjectURL(f);
-    $('filename').textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB';
+    $('filename').textContent =
+      f.name +
+      ' · ' +
+      (f.size < 1048576 ? Math.ceil(f.size / 1024) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB');
     results = {};
     render();
   } catch {
@@ -299,6 +304,7 @@ document.querySelectorAll('nav button').forEach(
       document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b === btn));
       document.querySelectorAll('section').forEach((s) => (s.hidden = s.id !== btn.dataset.view));
       historyView();
+      proof();
     }),
 );
 async function init() {
@@ -315,3 +321,60 @@ async function init() {
   load();
 }
 init();
+function view(name) {
+  document.querySelector('button[data-view="' + name + '"]').click();
+  window.scrollTo(0, 0);
+}
+$('proofLink').onclick = () => view('proof');
+$('back').onclick = () => view('compose');
+$('backup').onclick = () => {
+  const data = Object.fromEntries(Object.entries(draft).map(([id, d]) => [id || 'common', d]));
+  const a = el('a');
+  a.download = 'Wutu-' + slot() + '-' + Date.now() + '.json';
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+function proof() {
+  const cards = $('cards');
+  cards.replaceChildren();
+  $('summary').textContent = selected.size
+    ? '已选 ' + selected.size + ' 个平台　·　以下为将要填写的文字，实际排版以平台为准。'
+    : '请先回到创作页选择平台。';
+  sites.forEach(({ id, name, hasTitle }, i) => {
+    if (!selected.has(id)) return;
+    const card = el('article'),
+      head = el('div', '', 'row'),
+      actions = el('div', '', 'row');
+    const { title, body } = post(id);
+    const text = [hasTitle && title, body].filter(Boolean).join('\n\n');
+    head.append(
+      el('span', marks[i], 'badge ' + id),
+      el('b', name),
+      el('span', draft[id] ? '独立文案' : '通用文案', 'kind'),
+    );
+    card.append(head);
+    if (hasTitle && title) card.append(el('h2', title));
+    card.append(el('p', body || '尚未填写正文', 'sample'));
+    const copy = el('button', '复制全文'),
+      edit = el('button', '改这篇 →', 'revise');
+    copy.disabled = !text;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = '已复制';
+      } catch {
+        prompt('请复制文案', text);
+      }
+    };
+    edit.onclick = () => {
+      view('compose');
+      $('edition').value = id;
+      populate();
+      $('body').focus();
+    };
+    actions.append(el('span', Array.from(text).length + ' 字符'), copy, edit);
+    card.append(actions);
+    cards.append(card);
+  });
+}

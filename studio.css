@@ -385,3 +385,70 @@ section > h1 {
     justify-content: space-between;
   }
 }
+#backup {
+  margin-left: auto;
+}
+#proof .top {
+  flex-wrap: wrap;
+}
+#proofLink {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--tiny);
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: var(--g);
+  margin-top: var(--g);
+}
+#cards article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m);
+}
+#cards .row {
+  justify-content: flex-start;
+}
+#cards b {
+  font-size: var(--sub);
+}
+#cards .kind {
+  margin-left: auto;
+  font-size: var(--tiny);
+  color: var(--safe);
+}
+#cards .sample {
+  white-space: pre-wrap;
+  flex: 1;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.85;
+}
+#cards .row:last-child {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--m);
+  font-size: var(--tiny);
+}
+#cards .row:last-child span {
+  color: var(--muted);
+  margin-right: auto;
+}
+.revise {
+  color: var(--red);
+}
+#summary {
+  font-size: var(--normal);
+}
+@media (max-width: 640px) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: var(--xs);
+    font-size: var(--tiny);
+  }
+  #proof .top div {
+    width: 100%;
+  }
+}

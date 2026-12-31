@@ -31,7 +31,8 @@
         >
         <nav>
           <button data-view="compose" class="on">创作发布</button
-          ><button data-view="history">作品记录</button><button data-view="accounts">账号管理</button>
+          ><button data-view="proof">分发预览</button><button data-view="history">作品记录</button
+          ><button data-view="accounts">账号管理</button>
         </nav>
         <select id="slot" aria-label="独立浏览器账号组">
           <option value="A">个人账号 A</option>
@@ -102,7 +103,7 @@
           <article>
             <div class="row">
               <h2>发布到 <span id="amount"></span></h2>
-              <button id="all">全选</button>
+              <button id="proofLink">预览文案</button><button id="all">全选</button>
             </div>
             <div id="list"></div>
             <p class="tip">
@@ -112,6 +113,17 @@
             <p id="status" role="status"></p>
           </article>
         </div>
+      </section>
+      <section id="proof" hidden>
+        <div class="top">
+          <div>
+            <small>WUTU　/　PREVIEW</small>
+            <h1>分发预览</h1>
+          </div>
+          <button id="backup">导出整套文案 ↓</button><button id="back" class="primary">返回创作</button>
+        </div>
+        <p id="summary"></p>
+        <div id="cards"></div>
       </section>
       <section id="history" hidden>
         <h1>作品记录</h1>
@@ -132,7 +144,7 @@
           <div id="links"></div>
         </article>
       </section>
-      <footer>WUTU PUBLISH　 /　 本地创作工具　·　MIT</footer>
+      <footer>WUTU PUBLISH　 /　 v0.2.0　·　 本地创作工具　·　MIT</footer>
     </main>
     <dialog>
       <h2>确认开始上传？</h2>
